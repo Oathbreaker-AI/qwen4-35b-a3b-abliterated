@@ -1,0 +1,10 @@
+model = "oathbreaker-qwen4-35b-a3b"
+model_provider = "oathbreaker"
+model_context_window = 65536
+model_auto_compact_token_limit = 45875
+
+[model_providers.oathbreaker]
+name = "Oathbreaker"
+base_url = "https://oathbreaker.ai/v1"
+env_key = "OATHBREAKER_API_KEY"
+wire_api = "responses"
