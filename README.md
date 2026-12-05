@@ -1,8 +1,8 @@
-# Qwen4-35B-A3B Abliterated API
+# Qwen 4 Uncensored API: Qwen4-35B-A3B Abliterated
 
 Tested setup files for using **Qwen4-35B-A3B Abliterated** in OpenCode, Codex, Claude Code, Hermes and OpenClaw, plus a curl request and Python and JavaScript examples.
 
-Qwen4-35B-A3B is the Qwen team's open-weight mixture-of-experts model, released on 4 December 2026 under Apache 2.0, with about 3B parameters active per token. The abliterated version is modified to reduce refusal behavior. [Oathbreaker](https://oathbreaker.ai/models/qwen4-35b-a3b-abliterated?utm_source=github&utm_medium=readme&utm_campaign=qwen4-35b-a3b-abliterated&utm_content=intro) serves it as a prepaid, OpenAI-compatible API at the lowest token prices on the service. You send ordinary requests: there is no jailbreak prompt to maintain and no GPU to run.
+Qwen4-35B-A3B is the Qwen team's open-weight mixture-of-experts model, released on 4 December 2026 under Apache 2.0, with about 3B parameters active per token. The abliterated version, the kind of model people usually call uncensored, is modified to reduce refusal behavior. [Oathbreaker](https://oathbreaker.ai/models/qwen4-35b-a3b-abliterated?utm_source=github&utm_medium=readme&utm_campaign=qwen4-35b-a3b-abliterated&utm_content=intro) serves it as a prepaid, OpenAI-compatible API at the lowest token prices on the service. You send ordinary requests: there is no jailbreak prompt to maintain and no GPU to run.
 
 | | |
 |---|---|
