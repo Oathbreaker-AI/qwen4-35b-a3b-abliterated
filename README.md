@@ -148,7 +148,7 @@ openclaw models set oathbreaker/oathbreaker-qwen4-35b-a3b
 openclaw infer model run --prompt "Reply with OK"
 ```
 
-The plugin gives Qwen4 a 65,536-token context in OpenClaw. Full guide: [oathbreaker.ai/agents/openclaw](https://oathbreaker.ai/agents/openclaw?utm_source=github&utm_medium=readme&utm_campaign=qwen4-35b-a3b-abliterated&utm_content=openclaw).
+The plugin gives Qwen4 a 524,288-token context in OpenClaw (version 2026.12.17 or later; older versions give 65,536). Full guide: [oathbreaker.ai/agents/openclaw](https://oathbreaker.ai/agents/openclaw?utm_source=github&utm_medium=readme&utm_campaign=qwen4-35b-a3b-abliterated&utm_content=openclaw).
 
 ## Any OpenAI-compatible client
 
