@@ -74,12 +74,12 @@ Output includes reasoning tokens. Cached input is billed at its rate only when a
 <!-- limits:start -->
 | Limit | `oathbreaker-qwen4-35b-a3b` |
 |---|---|
-| Context window to plan with | 65,536 tokens (`context_length` in the model list) |
-| Admission budget | 131,072 tokens, shared by estimated input, a safety margin and the requested output |
+| Context window to plan with | 524,288 tokens (`context_length` in the model list) |
+| Admission budget | 1,048,576 tokens, shared by estimated input, a safety margin and the requested output |
 | Maximum output | 24,576 tokens per request, including reasoning; 8,192 if you don't set `max_tokens` |
 | Function calling | Up to 128 tool definitions |
 | Reasoning effort | `low` (default), `high` or `max`; reasoning can't be switched off |
-| Request size | 1,048,576 bytes, up to 2,048 messages |
+| Request size | 6,291,456 bytes (6 MiB), up to 2,048 messages |
 | Input / output | Text / text |
 <!-- limits:end -->
 
@@ -96,7 +96,7 @@ Check your version with `opencode --version`, then merge the matching file into 
 opencode run --model oathbreaker/oathbreaker-qwen4-35b-a3b "Reply with OK"
 ```
 
-Both files offer Qwen4-35B-A3B and GLM-5.3 in OpenCode's model picker, with Qwen4's 65,536-token window so OpenCode compacts before a request gets too long. Full guide, including the other models: [oathbreaker.ai/agents/opencode](https://oathbreaker.ai/agents/opencode?utm_source=github&utm_medium=readme&utm_campaign=qwen4-35b-a3b-abliterated&utm_content=opencode).
+Both files offer Qwen4-35B-A3B and GLM-5.3 in OpenCode's model picker, with Qwen4's 524,288-token window so OpenCode compacts before a request gets too long. Full guide, including the other models: [oathbreaker.ai/agents/opencode](https://oathbreaker.ai/agents/opencode?utm_source=github&utm_medium=readme&utm_campaign=qwen4-35b-a3b-abliterated&utm_content=opencode).
 
 ## Codex
 
@@ -106,7 +106,7 @@ Codex uses the Responses API and reads the key from `env_key`. Merge [`configs/c
 codex exec "Reply with OK"
 ```
 
-The file sets Qwen4's 65,536-token window, and Codex compacts the conversation at 70% of it (`model_auto_compact_token_limit`). Full guide: [oathbreaker.ai/agents/codex](https://oathbreaker.ai/agents/codex?utm_source=github&utm_medium=readme&utm_campaign=qwen4-35b-a3b-abliterated&utm_content=codex).
+The file sets Qwen4's 524,288-token window, and Codex compacts the conversation at 70% of it (`model_auto_compact_token_limit`). Full guide: [oathbreaker.ai/agents/codex](https://oathbreaker.ai/agents/codex?utm_source=github&utm_medium=readme&utm_campaign=qwen4-35b-a3b-abliterated&utm_content=codex).
 
 ## Claude Code
 
@@ -132,7 +132,7 @@ Outside any Hermes conversation, run `hermes model` and choose **Custom endpoint
 | API key | your key, at Hermes's masked prompt |
 | API mode | Chat Completions |
 | Model | `oathbreaker-qwen4-35b-a3b` |
-| Context length | `65536` |
+| Context length | `524288` |
 <!-- hermes:end -->
 
 Start a new conversation and send `Reply with OK`. A cheap model suits an always-on Hermes, which spends most of its tokens on crons, bots, memory and compression. Oathbreaker is also in the Hermes plugin catalog: `hermes plugins install oathbreaker-provider` ([marketplace page](https://hermes-agent.nousresearch.com/marketplace/oathbreaker-provider)); if the plugin's model list doesn't show Qwen4 yet, use the custom endpoint above. Full guide: [oathbreaker.ai/agents#hermes](https://oathbreaker.ai/agents?utm_source=github&utm_medium=readme&utm_campaign=qwen4-35b-a3b-abliterated&utm_content=hermes#hermes).
@@ -189,10 +189,10 @@ Yes, the base weights are open and small enough: a 4-bit build fits a 24 GB grap
 A model modified to reduce learned refusal behavior, by editing the model rather than the prompt. [More in the guide](https://oathbreaker.ai/guides/abliterated-models?utm_source=github&utm_medium=readme&utm_campaign=qwen4-35b-a3b-abliterated&utm_content=faq#the-word).
 
 **Which context window should my agent use?**
-65,536 tokens. `GET https://oathbreaker.ai/v1/models` reports it as `context_length` for every model. Requests are admitted by an estimate of input tokens plus a safety margin and the output you ask for, so a lower `max_tokens` leaves more room for input.
+524,288 tokens (since December 17, 2026). `GET https://oathbreaker.ai/v1/models` reports it as `context_length` for every model. Requests are admitted by an estimate of input tokens plus a safety margin and the output you ask for, so a lower `max_tokens` leaves more room for input.
 
 **Should I use Qwen4 or GLM-5.3?**
-Qwen4 for background and bulk work, where its price matters most. GLM-5.3 for planning, long sessions and hard problems: it plans with 131,072 tokens and is the stronger model, at a higher price.
+Qwen4 for background and bulk work, where its price matters most. GLM-5.3 for planning, long sessions and hard problems: it plans with 1,048,576 tokens and is the stronger model, at a higher price.
 
 **Who runs this?**
 Oathbreaker AI, operated by Formacha LLC. Oathbreaker runs the API gateway, accounts, keys and billing; it does not train the underlying model. Help: support@oathbreaker.ai (send the error message and request ID, never your key).
