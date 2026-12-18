@@ -12,7 +12,7 @@
           "name": "oathbreaker-qwen4-35b-a3b",
           "tool_call": true,
           "limit": {
-            "context": 65536,
+            "context": 524288,
             "output": 24576
           }
         },
@@ -20,7 +20,7 @@
           "name": "oathbreaker-glm-5.3",
           "tool_call": true,
           "limit": {
-            "context": 131072,
+            "context": 1048576,
             "output": 32768
           }
         }

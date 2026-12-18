@@ -1,7 +1,7 @@
 model = "oathbreaker-qwen4-35b-a3b"
 model_provider = "oathbreaker"
-model_context_window = 65536
-model_auto_compact_token_limit = 45875
+model_context_window = 524288
+model_auto_compact_token_limit = 367001
 
 [model_providers.oathbreaker]
 name = "Oathbreaker"
