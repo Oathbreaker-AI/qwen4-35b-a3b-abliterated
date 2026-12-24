@@ -142,7 +142,7 @@ Start a new conversation and send `Reply with OK`. A cheap model suits an always
 OpenClaw connects through Oathbreaker's provider plugin. Qwen4 needs `openclaw-oathbreaker` 2026.12.5 or later:
 
 ```sh
-openclaw plugins install openclaw-oathbreaker
+openclaw plugins install clawhub:@jirwincline/openclaw-oathbreaker
 openclaw onboard --auth-choice oathbreaker-api-key
 openclaw models set oathbreaker/oathbreaker-qwen4-35b-a3b
 openclaw infer model run --prompt "Reply with OK"
