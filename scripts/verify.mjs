@@ -17,24 +17,26 @@ const model = id => live.get(id) ?? (fail(`${id} is not in the live model list`)
 const readme = read("README.md");
 const block = name => readme.split(`<!-- ${name}:start -->`)[1]?.split(`<!-- ${name}:end -->`)[0] ?? (fail(`README: ${name} block not found`), "");
 const number = text => Number(text.replace(/,/g, ""));
+const readsImages = entry => entry.architecture?.input_modalities?.includes("image") ?? false;
 
-// A JSON setup file's models: name -> { context, output }.
-function checkLimits(file, models) {
+// A JSON setup file's models: name -> { context, output, input types }.
+function checkLimits(file, models, inputs) {
   if (!models[MAIN]) fail(`${file}: ${MAIN} missing`);
   for (const [id, entry] of Object.entries(models)) {
     const current = model(id);
     if (!current) continue;
     if (entry.limit?.context !== current.context_length) fail(`${file}: ${id} context ${entry.limit?.context}, live ${current.context_length}`);
     if (entry.limit?.output !== current.max_output_tokens) fail(`${file}: ${id} output ${entry.limit?.output}, live ${current.max_output_tokens}`);
+    if ((inputs(entry) ?? []).includes("image") !== readsImages(current)) fail(`${file}: ${id} image input differs from the live list`);
   }
 }
 
 const openCode1 = JSON.parse(read("configs/opencode/opencode.json"));
-checkLimits("configs/opencode/opencode.json", openCode1.provider.oathbreaker.models);
+checkLimits("configs/opencode/opencode.json", openCode1.provider.oathbreaker.models, entry => entry.modalities?.input);
 if (openCode1.provider.oathbreaker.options.baseURL !== "https://oathbreaker.ai/v1") fail("configs/opencode/opencode.json: wrong baseURL");
 
 const openCode2 = JSON.parse(read("configs/opencode/opencode.v2.json"));
-checkLimits("configs/opencode/opencode.v2.json", openCode2.providers.oathbreaker.models);
+checkLimits("configs/opencode/opencode.v2.json", openCode2.providers.oathbreaker.models, entry => entry.capabilities?.input);
 if (openCode2.providers.oathbreaker.settings.baseURL !== "https://oathbreaker.ai/v1") fail("configs/opencode/opencode.v2.json: wrong baseURL");
 
 // Codex: the few keys this file sets, one per line.
@@ -84,6 +86,7 @@ if (main) {
   if (cell("Context window to plan with") !== main.context_length) fail(`README: context window ${cell("Context window to plan with")}, live ${main.context_length}`);
   if (cell("Admission budget") !== main.context_window) fail(`README: admission budget ${cell("Admission budget")}, live ${main.context_window}`);
   if (cell("Maximum output") !== main.max_output_tokens) fail(`README: maximum output ${cell("Maximum output")}, live ${main.max_output_tokens}`);
+  if (/\|\s*Input \/ output\s*\|\s*Text and images\b/.test(limits) !== readsImages(main)) fail("README: the Input / output row differs from the live list on image input");
 
   // Hermes: the context length typed at Hermes's prompt.
   const hermes = block("hermes");

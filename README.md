@@ -78,12 +78,13 @@ Output includes reasoning tokens. Cached input is billed at its rate only when a
 | Admission budget | 1,048,576 tokens, shared by estimated input, a safety margin and the requested output |
 | Maximum output | 24,576 tokens per request, including reasoning; 8,192 if you don't set `max_tokens` |
 | Function calling | Up to 128 tool definitions |
-| Reasoning effort | `low` (default), `high` or `max`; reasoning can't be switched off |
+| Reasoning effort | `low`, `high` or `max`. If you leave it out, Qwen 4 uses its own default; reasoning can't be switched off |
 | Request size | 6,291,456 bytes (6 MiB), up to 2,048 messages |
-| Input / output | Text / text |
+| Input / output | Text and images / text |
+| Images | PNG, JPEG, WebP and GIF, up to 64 per request |
 <!-- limits:end -->
 
-The base model also takes images and video and advertises a longer context; neither changes this API's limits. The same key reaches GLM-5.3, GLM-5.3 Flash, DeepSeek V4.1 Flash and Kimi K3.1 Pro. [Every model, price and limit](https://oathbreaker.ai/models?utm_source=github&utm_medium=readme&utm_campaign=qwen4-35b-a3b-abliterated&utm_content=models).
+An image goes inside the request as a base64 data URL ([how to send one](https://oathbreaker.ai/docs?utm_source=github&utm_medium=readme&utm_campaign=qwen4-35b-a3b-abliterated&utm_content=images#images)). The same key reaches GLM-5.4, GLM-5.3, GLM-5.3 Flash, DeepSeek V4.1 Flash and Kimi K3.1 Pro. [Every model, price and limit](https://oathbreaker.ai/models?utm_source=github&utm_medium=readme&utm_campaign=qwen4-35b-a3b-abliterated&utm_content=models).
 
 ## OpenCode
 
@@ -96,7 +97,7 @@ Check your version with `opencode --version`, then merge the matching file into 
 opencode run --model oathbreaker/oathbreaker-qwen4-35b-a3b "Reply with OK"
 ```
 
-Both files offer Qwen4-35B-A3B and GLM-5.3 in OpenCode's model picker, with Qwen4's 524,288-token window so OpenCode compacts before a request gets too long. Full guide, including the other models: [oathbreaker.ai/agents/opencode](https://oathbreaker.ai/agents/opencode?utm_source=github&utm_medium=readme&utm_campaign=qwen4-35b-a3b-abliterated&utm_content=opencode).
+Both files offer Qwen4-35B-A3B and GLM-5.3 in OpenCode's model picker, with Qwen4's 524,288-token window so OpenCode compacts before a request gets too long. Image input is switched on for Qwen4, so you can attach a screenshot. Full guide, including the other models: [oathbreaker.ai/agents/opencode](https://oathbreaker.ai/agents/opencode?utm_source=github&utm_medium=readme&utm_campaign=qwen4-35b-a3b-abliterated&utm_content=opencode).
 
 ## Codex
 
@@ -200,7 +201,7 @@ Oathbreaker AI, operated by Formacha LLC. Oathbreaker runs the API gateway, acco
 ## How this repo is checked
 
 - **The OpenCode files match the setup page** at oathbreaker.ai/agents/opencode for these two models. The Codex, Claude Code and Hermes values come from the live model list on 5 December 2026.
-- **`node scripts/verify.mjs`** (Node.js 22 or later, no dependencies, no key) reads each file and compares the model names, context windows, output limits, the price and limits tables, the Hermes values and the cost example above with the live `GET /v1/models`. The workflow in `.github/workflows/verify.yml` runs it on every push and every Monday.
+- **`node scripts/verify.mjs`** (Node.js 22 or later, no dependencies, no key) reads each file and compares the model names, context windows, output limits, image input, the price and limits tables, the Hermes values and the cost example above with the live `GET /v1/models`. The workflow in `.github/workflows/verify.yml` runs it on every push and every Monday.
 - **Wiring, checked with a deliberately invalid key** on 5 December 2026: OpenCode 1.19.6 and Codex 0.174.0 loaded these files, reached `https://oathbreaker.ai/v1` and got the API's own 401 "Provide a valid Oathbreaker API key." OpenCode listed `oathbreaker-qwen4-35b-a3b` with the file in place. The Messages endpoint Claude Code uses answered the same way to curl for this model; Claude Code itself was not run.
 - **Not checked here:** a paid request, OpenCode 2.x, Claude Code itself, Hermes, OpenClaw, Windows.
 
