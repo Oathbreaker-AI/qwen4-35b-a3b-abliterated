@@ -48,12 +48,20 @@ if (codexModel) {
 }
 if (codex.base_url !== "https://oathbreaker.ai/v1" || codex.env_key !== "OATHBREAKER_API_KEY" || codex.wire_api !== "responses") fail("codex: provider settings changed");
 
+// The compaction setting Oathbreaker's own Claude Code guide gives today.
+const guide = await fetch("https://oathbreaker.ai/connect.md", { signal: AbortSignal.timeout(20_000) });
+if (!guide.ok) throw new Error(`GET /connect.md answered HTTP ${guide.status}`);
+const compactWindow = /CLAUDE_CODE_AUTO_COMPACT_WINDOW=(\d+)/.exec(await guide.text())?.[1];
+if (!compactWindow) fail("https://oathbreaker.ai/connect.md no longer gives CLAUDE_CODE_AUTO_COMPACT_WINDOW");
+
 // Claude Code: every model alias must be a live model, and Qwen4 takes the background (Haiku) jobs.
 for (const file of ["configs/claude-code/env.sh", "configs/claude-code/env.ps1"]) {
   const text = read(file);
   for (const [, id] of text.matchAll(/(oathbreaker-[a-z0-9.-]+)/g)) model(id);
   if (!new RegExp(`ANTHROPIC_DEFAULT_HAIKU_MODEL\\W+${MAIN}`).test(text)) fail(`${file}: the Haiku alias should be ${MAIN}`);
   if (/ANTHROPIC_BASE_URL\W+https:\/\/oathbreaker\.ai\/v1/.test(text)) fail(`${file}: Claude Code's base URL must not end in /v1`);
+  const compact = /CLAUDE_CODE_AUTO_COMPACT_WINDOW\W+(\d+)/.exec(text)?.[1];
+  if (compactWindow && compact !== compactWindow) fail(`${file}: CLAUDE_CODE_AUTO_COMPACT_WINDOW ${compact}, live guide ${compactWindow}`);
 }
 
 // README price table, USD per million tokens.
